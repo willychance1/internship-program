@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Review Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="hero-label">Welcome to the most inspiring book review community.</span>
+          <h1>Read more. Review better. Share your next great discovery.</h1>
+          <p>Book Review Hub is a polished space for readers to browse, compare, and publish honest reviews with secure login, filtering tools, and animated interactions.</p>
+          <div class="hero-actions">
+            <span class="hero-chip">Secure login & signup</span>
+            <span class="hero-chip">Smart review search</span>
+            <span class="hero-chip">Sort by rating & date</span>
+          </div>
+          <div class="feature-pillars">
+            <article class="pillar">
+              <strong>Curated community</strong>
+              <p>Find trusted reviews from real readers.</p>
+            </article>
+            <article class="pillar">
+              <strong>Instant discovery</strong>
+              <p>Search books, authors, and reviewers in seconds.</p>
+            </article>
+            <article class="pillar">
+              <strong>Built for sharing</strong>
+              <p>Publish your own opinions with confidence.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside id="auth-area" class="auth-box"></aside>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="review-form card animate-fade">
+        <h2>Share your latest recommendation</h2>
+        <form id="review-form">
+          <label>
+            Book title
+            <input type="text" id="title" placeholder="The Great Gatsby" required />
+          </label>
+          <label>
+            Author
+            <input type="text" id="author" placeholder="F. Scott Fitzgerald" required />
+          </label>
+          <label>
+            Rating
+            <select id="rating" required>
+              <option value="">Choose rating</option>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Needs work</option>
+            </select>
+          </label>
+          <label>
+            Review
+            <textarea id="review" rows="4" placeholder="Why this book stands out..." required></textarea>
+          </label>
+          <button type="submit">Submit review</button>
+          <p id="form-message" class="form-message"></p>
+        </form>
+      </section>
+
+      <section class="review-list">
+        <div class="review-list-header">
+          <div>
+            <h2>Latest reviews</h2>
+            <p>Search, filter, and sort recommendations from readers around the world.</p>
+          </div>
+          <div class="stats-grid card">
+            <div class="stat-card">
+              <span>Total reviews</span>
+              <strong id="total-reviews">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Average rating</span>
+              <strong id="average-rating">0.0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Your reviews</span>
+              <strong id="my-reviews">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-controls card animate-fade">
+          <input id="review-search" placeholder="Search books, authors, or reviewer name..." />
+          <div class="filter-row">
+            <select id="review-filter-rating">
+              <option value="">Filter by rating</option>
+              <option value="5">5 stars</option>
+              <option value="4">4 stars</option>
+              <option value="3">3 stars</option>
+              <option value="2">2 stars</option>
+              <option value="1">1 star</option>
+            </select>
+            <select id="review-sort">
+              <option value="newest">Sort by newest</option>
+              <option value="oldest">Sort by oldest</option>
+              <option value="rating_high">Sort by highest rating</option>
+              <option value="rating_low">Sort by lowest rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="reviews" class="reviews-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>developed by willy chance dev cop.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
