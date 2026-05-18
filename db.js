@@ -4,7 +4,7 @@ const path = require('path');
 require('dotenv').config();
 
 const DB_HOST = process.env.DB_HOST || '127.0.0.1';
-const DB_PORT = Number(process.env.DB_PORT) || 3306;
+const DB_PORT = Number(process.env.DB_PORT) || 3000;
 const DB_USER = process.env.DB_USER || 'root';
 const DB_PASSWORD = process.env.DB_PASSWORD || '';
 const bookreview = process.env.bookreview || 'book_review_hub';

@@ -546,15 +546,11 @@ CREATE INDEX IF NOT EXISTS idx_authors_name ON authors(author_name);
 -- Overall library statistics
 CREATE VIEW IF NOT EXISTS library_stats AS
 SELECT
-  COUNT(DISTINCT b.id) AS total_books,
-  COUNT(DISTINCT u.id) AS total_users,
-  COUNT(DISTINCT c.id) AS total_checkouts,
-  COUNT(DISTINCT b_r.id) AS total_reviews,
-  ROUND(AVG(b_r.rating), 2) AS average_library_rating
-FROM books b
-CROSS JOIN users u
-LEFT JOIN checkouts c ON 1=1
-LEFT JOIN book_reviews b_r ON 1=1;
+  (SELECT COUNT(*) FROM books) AS total_books,
+  (SELECT COUNT(*) FROM users) AS total_users,
+  (SELECT COUNT(*) FROM checkouts) AS total_checkouts,
+  (SELECT COUNT(*) FROM book_reviews) AS total_reviews,
+  (SELECT ROUND(AVG(rating), 2) FROM book_reviews) AS average_library_rating;
 
 -- User reading statistics view
 CREATE VIEW IF NOT EXISTS user_reading_stats AS
@@ -593,4 +589,3 @@ LEFT JOIN reading_lists rl ON b.id = rl.book_id AND rl.status = 'want_to_read'
 LEFT JOIN checkouts c ON b.id = c.book_id AND c.status = 'active'
 GROUP BY b.id, b.title, b.author, b.average_rating, b.rating_count, b.review_count, b.download_count
 ORDER BY b.average_rating DESC, b.rating_count DESC;
-GROUP BY u.id, u.username;
